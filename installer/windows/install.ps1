@@ -6,8 +6,6 @@ param(
 $ErrorActionPreference = "Stop"
 
 $scriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
-$rootDir = Split-Path -Parent (Split-Path -Parent $scriptDir)
-$backendSource = Join-Path $rootDir "backend"
 $runtimeDir = Join-Path $InstallDir "runtime"
 $appDir = Join-Path $InstallDir "app"
 $scriptsDir = Join-Path $InstallDir "scripts"
@@ -34,9 +32,6 @@ function Ensure-Python {
 }
 
 New-Item -ItemType Directory -Force -Path $InstallDir, $runtimeDir, $appDir, $scriptsDir, $logsDir, $dataDir | Out-Null
-Copy-Item -Recurse -Force $backendSource (Join-Path $appDir "backend")
-Copy-Item -Force (Join-Path $scriptDir "launch.bat") (Join-Path $scriptsDir "launch.bat")
-Copy-Item -Force (Join-Path $scriptDir "launch.ps1") (Join-Path $scriptsDir "launch.ps1")
 
 Ensure-Python
 
